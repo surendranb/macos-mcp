@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 (2026-12-25)
+
+- **Changed**: bumped `@modelcontextprotocol/server` and `@modelcontextprotocol/client` from 2.0.0 to 2.6.0 (MCP SDK v2 current line, spec 2026-07-28).
+- **Changed**: `server.json` migrated to the 2025-12-11 registry schema (camelCase `registryType`/`registryBaseUrl`/`environmentVariables`, version synced to 1.4.0, legacy `tools` block dropped).
+
 ## 1.3.1 (2026-08-14)
 
 (Version note: npm already carries a `1.3.0` published 2026-08-11 from a
