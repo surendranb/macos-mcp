@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "macos": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@surendranb/macos-companion-mcp"
+      ]
+    }
+  }
+}

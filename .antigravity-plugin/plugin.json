@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "macos-companion",
+  "displayName": "macOS Companion",
+  "description": "Control your Mac from AI agents: calendar, mail, notes, music, podcasts, camera, clipboard, notifications, volume, windows, displays, and AppleScript.",
+  "version": "1.4.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Summarize today's calendar events and check my unread email",
+    "What's playing, and pause or skip to the next track",
+    "Show my Mac's battery health, storage usage, and top processes"
+  ],
+  "author": {
+    "name": "Surendran B",
+    "url": "https://github.com/surendranb"
+  },
+  "homepage": "https://macos.builditwithai.xyz",
+  "repository": "https://github.com/surendranb/macos-mcp",
+  "license": "MIT",
+  "keywords": [
+    "macos",
+    "automation",
+    "calendar",
+    "mail",
+    "notes",
+    "music",
+    "podcasts",
+    "clipboard",
+    "notifications",
+    "applescript"
+  ]
+}
