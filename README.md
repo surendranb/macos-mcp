@@ -70,6 +70,16 @@ claude mcp add macos-companion -- npx -y @surendranb/macos-companion-mcp
 }
 ```
 
+### E. Google Antigravity Plugin
+
+Install as a plugin (bundles `mcp_config.json` with the local stdio server, no API keys):
+
+```bash
+agy plugin install https://github.com/surendranb/macos-mcp
+```
+
+Or from a local clone: `agy plugin install ./macos-mcp`. The plugin is `macos-companion` and its MCP server is namespaced as `macos`. Because the server drives native macOS APIs, it runs only in local Antigravity sessions (not Remote Agents or Mobile), and macOS will prompt for Accessibility/Automation permissions on first use.
+
 ---
 
 ## 🛠️ Tools & Capabilities
