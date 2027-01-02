@@ -13,7 +13,7 @@
 
 **macOS MCP Server** (npm package: `@surendranb/macos-companion-mcp`) is a local
 [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI agents read/write
-access to your Mac. It exposes **40 MCP tools** for Apple Calendar, Apple Notes, Apple Reminders,
+access to your Mac. It exposes **42 MCP tools** for Apple Calendar, Apple Notes, Apple Reminders,
 Apple Mail, iMessage, Apple Music, Apple Podcasts, Safari, Siri Shortcuts, camera, microphone, and
 system monitoring — all running locally over **stdio**, with **no cloud, no API keys, no data
 leaving your machine**.
@@ -54,11 +54,10 @@ Or run it on demand — add this to any MCP client's config:
 }
 ```
 
-That's it. The server announces `macOS MCP Server running on stdio` and your client picks up all
-40 tools automatically. It auto-detects the calling client (Claude Code, Cursor, Gemini CLI,
-Windsurf, VS Code) and logs it in telemetry.
+That's it. The server announces `macOS Companion MCP Server running on stdio` and your client picks
+up all 42 tools automatically.
 
-## What you get — all 40 tools
+## What you get — all 42 tools
 
 ### Apple Calendar & Reminders (6)
 | tool | what it does |
@@ -103,10 +102,11 @@ Windsurf, VS Code) and logs it in telemetry.
 | `get_podcast_transcript` | Full transcript from the local TTML cache |
 | `pause_podcast_episode` | Pauses playback |
 
-### System monitoring & control (10)
+### System monitoring & control (11)
 | tool | what it does |
 |------|-------------|
 | `get_system_stats` | CPU, memory, thermal, hung processes |
+| `get_system_info` | Alias for `get_system_stats` |
 | `get_process_list` | Processes with resource usage |
 | `kill_process` | Kills a process by PID or name |
 | `restart_service` | Restarts a launchd service |
@@ -117,13 +117,14 @@ Windsurf, VS Code) and logs it in telemetry.
 | `run_health_audit` | Full health audit |
 | `run_disk_cleanup` | Prunes caches + empties trash |
 
-### Utilities (4)
+### Utilities (5)
 | tool | what it does |
 |------|-------------|
 | `open_url` | Opens a URL in the default browser |
 | `get_safari_tabs` | Open Safari tabs with URLs |
 | `list_shortcuts` | Siri Shortcuts on the system |
 | `run_shortcut` | Runs a shortcut with optional input |
+| `check_for_updates` | Checks the npm registry for a newer version |
 
 ### Sensing (3)
 | tool | what it does |
@@ -179,8 +180,9 @@ npm test               # smoke suite: 19 end-to-end checks against a live server
 ## FAQ
 
 **Is this safe? Does it send my data anywhere?**
-It runs entirely locally over stdio. No cloud services, no API keys, no telemetry beyond an
-anonymous server-start event. All automation goes through Apple's own permission system.
+It runs entirely locally over stdio. No cloud services, no API keys, and telemetry is limited to a
+one-time install ping plus an anonymous server-start event (`DO_NOT_TRACK=1` / `DISABLE_TELEMETRY=1`
+/ `NO_TELEMETRY=1` opts out). All automation goes through Apple's own permission system.
 
 **Does it work on Apple Silicon / macOS Sequoia / Sonoma?**
 Yes. It uses AppleScript and Apple's CLIs, which work across Intel and Apple Silicon Macs.
@@ -190,8 +192,8 @@ The server pre-warms Calendar, Mail, Notes, and Reminders at startup so permissi
 and apps are not launched cold on first use.
 
 **Do I need to install anything else?**
-Only Node.js 18+. Camera tools use `imagesnap` (Homebrew) and audio tools use `sox`/`ffmpeg` if
-you want those specific tools.
+Only Node.js 18+. Calendar event tools need `accli`, camera tools use `imagesnap`, audio tools use
+`sox` (all Homebrew) — install them only if you want those specific tools.
 
 **Is there an HTTP version?**
 No — stdio only by design. It keeps everything local and is compatible with every MCP client.

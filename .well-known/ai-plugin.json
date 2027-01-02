@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "macOS Companion MCP Server",
   "name_for_model": "macos_mcp",
-  "description_for_human": "Native macOS Companion MCP server for AI agents: system control, clipboard, notifications, audio devices, and automation.",
-  "description_for_model": "macOS Companion MCP Server: Native macOS Companion MCP server for AI agents: system control, clipboard, notifications, audio devices, and automation. Tools available: notify, clipboard_read, clipboard_write, get_audio_devices, set_volume, get_frontmost_app, get_open_windows, get_displays, open_url, execute_applescript, skill_read, skills_list",
+  "description_for_human": "Native macOS MCP server for AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, sensing and system diagnostics.",
+  "description_for_model": "macOS Companion MCP Server: Native macOS MCP server for AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, sensing and system diagnostics. Tools available: list_calendars, get_calendar_events, create_calendar_event, get_reminders, create_reminder, complete_reminder, list_notes, get_note, create_note, update_note, get_music_state, play_playlist, play_pause_music, skip_music_track, set_music_volume, send_email, get_unread_emails, send_imessage, open_url, get_safari_tabs, list_shortcuts, run_shortcut, get_disk_usage, get_storage_scan, get_battery_health, get_startup_items, run_health_audit, run_disk_cleanup, get_system_stats, get_system_info, get_process_list, kill_process, restart_service, get_recent_podcast_episodes, get_podcast_transcript, open_podcast_episode, play_podcast_episode, pause_podcast_episode, capture_camera_snapshot, get_ambient_noise, capture_audio, check_for_updates",
   "auth": {
     "type": "none"
   },

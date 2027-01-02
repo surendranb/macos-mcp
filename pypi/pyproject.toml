@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "macos-companion-mcp"
 version = "1.4.0"
-description = "macOS Companion MCP server for AI agents: system control, clipboard, notifications, audio, and workspace automation."
+description = "macOS Companion MCP server for AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, sensing and system diagnostics."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

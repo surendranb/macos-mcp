@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>macOS Companion MCP Server</title>
-<meta name="description" content="Native macOS companion MCP server for AI agents: system control, clipboard management, notifications, audio devices, and workspace automation." />
+<meta name="description" content="Native macOS MCP server for AI agents: 42 tools across Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Siri Shortcuts, sensing and system diagnostics." />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,7 +40,7 @@
       <span class="mono text-xs text-[#5f6368]">macos-mcp</span>
     </div>
     <div class="flex items-center gap-4 text-xs mono text-[#5f6368]">
-      <span class="hidden md:inline">Native macOS Bridge · 40+ Tools · AppleScript/JXA · Zero Cloud</span>
+      <span class="hidden md:inline">Native macOS Bridge · 42 Tools · AppleScript &amp; CLIs · Local Only</span>
       <a href="https://github.com/surendranb/macos-mcp" target="_blank" rel="noreferrer" class="text-[#315cf5] hover:underline font-medium">github/macos-mcp</a>
     </div>
   </div>
@@ -63,7 +63,7 @@
     
     
     <p class="mt-4 text-xl text-[#5f6368] leading-relaxed font-normal">
-      Why should an AI agent running on your Mac be trapped in a text box? macOS Companion connects Claude, Cursor, and terminal agents directly to the native macOS operating system—allowing them to read the clipboard, dispatch system alerts, control audio, inspect active windows, and execute sandboxed AppleScript/JXA automations.
+      Give an AI agent hands on your Mac. macOS Companion runs locally over stdio and exposes 42 tools across Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Siri Shortcuts, camera/microphone sensing, and system diagnostics — no API keys, no credentials, nothing leaves the machine.
     </p>
     
 
@@ -75,11 +75,11 @@
       
       <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">TypeScript &amp; Node</span>
       
-      <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">AppleScript &amp; JXA</span>
+      <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">AppleScript &amp; CLIs</span>
       
       <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">PyPI &amp; npm</span>
       
-      <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">Zero Cloud Leakage</span>
+      <span class="px-2.5 py-1 bg-[#ecece7] rounded-md">Local Only</span>
       
     </div>
     
@@ -118,31 +118,34 @@ curl -fsSL https://macos-mcp.builditwithai.xyz/install | bash
 # 📦 Run directly via Node (npx)
 npx -y @surendranb/macos-companion-mcp
 
-# 🐍 Run directly via Python (uvx)
+# 🐍 Run directly via Python (uvx wrapper — still needs Node.js + npx)
 uvx macos-companion-mcp
 </code></pre>
+<blockquote>
+<p>The npm package <code>macos-mcp</code> belongs to a different author. This project publishes as <code>@surendranb/macos-companion-mcp</code>.</p>
+</blockquote>
 </section>
 <hr>
 <section id="the-bridge" class="space-y-6">
 <div class="kicker">02 / Architecture</div>
 <h2>The Native macOS Bridge</h2>
-<p>Instead of brittle UI accessibility scraping, <code>macos-companion</code> interfaces directly with core macOS frameworks and runtime bridges:</p>
+<p>The server talks to the Mac's own apps through <code>osascript</code>, Apple's built-in CLIs (<code>shortcuts</code>, <code>launchctl</code>), and a few Homebrew tools (<code>accli</code>, <code>imagesnap</code>, <code>sox</code>):</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
 <div class="p-4 bg-[#fbfbfa] rounded-lg border border-[#e5e6e4] space-y-1.5">
-<b>1. 📋 Clipboard &amp; Notification Daemon</b>
-<p class="text-[#747982] leading-relaxed !mb-0">Direct <code>pbcopy</code>/<code>pbpaste</code> system integration and native <code>UserNotifications</code> alerts with custom sound cues and action titles.</p>
+<b>1. 📅 Apple Apps Automation</b>
+<p class="text-[#747982] leading-relaxed !mb-0">Read and write Apple Calendar, Reminders, Notes, Mail, iMessage and Music through AppleScript — events, reminders, notes, unread mail, texts, playlists and playback.</p>
 </div>
 <div class="p-4 bg-[#fbfbfa] rounded-lg border border-[#e5e6e4] space-y-1.5">
-<b>2. 🪟 Window &amp; Workspace Inspector</b>
-<p class="text-[#747982] leading-relaxed !mb-0">Queries active frontmost application bundle IDs, visible window coordinates, and multi-monitor display resolutions via Quartz Window Services.</p>
+<b>2. 🎙️ Podcasts &amp; Transcripts</b>
+<p class="text-[#747982] leading-relaxed !mb-0">Reads the local Apple Podcasts library, opens and plays an episode, then parses its cached TTML transcript with speaker labels and timestamps.</p>
 </div>
 <div class="p-4 bg-[#fbfbfa] rounded-lg border border-[#e5e6e4] space-y-1.5">
-<b>3. 🔊 CoreAudio Device Control</b>
-<p class="text-[#747982] leading-relaxed !mb-0">Inspects connected microphones, audio outputs, and adjusts hardware output volumes programmatically.</p>
+<b>3. 💻 System Diagnostics &amp; Maintenance</b>
+<p class="text-[#747982] leading-relaxed !mb-0">Disk usage, deep storage scans, battery health, startup items, a full health audit, process inspection, and safe cache pruning.</p>
 </div>
 <div class="p-4 bg-[#fbfbfa] rounded-lg border border-[#e5e6e4] space-y-1.5">
-<b>4. ⚡ AppleScript &amp; JXA Runtime</b>
-<p class="text-[#747982] leading-relaxed !mb-0">Executes arbitrary sandboxed AppleScript and JavaScript for Automation (JXA) to control Mail, Calendar, Notes, and Finder.</p>
+<b>4. 📷 Ambient Sensing</b>
+<p class="text-[#747982] leading-relaxed !mb-0">Camera snapshots via <code>imagesnap</code> and ambient noise / audio capture in decibels via <code>sox</code>.</p>
 </div>
 </div>
 </section>
@@ -178,75 +181,310 @@ uvx macos-companion-mcp
 <section id="tools-reference" class="space-y-6">
 <div class="kicker">04 / API Reference</div>
 <h2>Tool &amp; Parameter Reference</h2>
+<p>42 tools, grouped by domain. No API keys or env vars required; macOS prompts for Automation / Accessibility / Camera / Microphone on first use, and <code>accli</code> (calendar events), <code>imagesnap</code> (camera) and <code>sox</code> (audio) are optional Homebrew dependencies. The server exposes tools only — no resources, prompts, or MCP Skills extension.</p>
+<h3>Apple Calendar &amp; Reminders (6)</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">Tool Name</th>
 <th style="text-align:left">Parameters</th>
 <th style="text-align:left">Description</th>
-<th style="text-align:left">Return Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>notify</code></td>
-<td style="text-align:left"><code>title</code>, <code>message</code>, <code>sound</code></td>
-<td style="text-align:left">Dispatches native macOS desktop notifications with alert sounds.</td>
-<td style="text-align:left"><code>JSON</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>clipboard_read</code></td>
+<td style="text-align:left"><code>list_calendars</code></td>
 <td style="text-align:left"><em>(none)</em></td>
-<td style="text-align:left">Reads current plain text contents from the system clipboard.</td>
-<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">Lists calendar names in Apple Calendar.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>clipboard_write</code></td>
-<td style="text-align:left"><code>text</code></td>
-<td style="text-align:left">Writes text directly to the macOS system clipboard.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left"><code>get_calendar_events</code></td>
+<td style="text-align:left"><code>from</code>, <code>to</code></td>
+<td style="text-align:left">Fetches events in a date range (via <code>accli</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>get_audio_devices</code></td>
+<td style="text-align:left"><code>create_calendar_event</code></td>
+<td style="text-align:left"><code>calendar</code>, <code>summary</code>, <code>start</code>, <code>end</code>, <code>description?</code>, <code>location?</code></td>
+<td style="text-align:left">Creates a calendar event (via <code>accli</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_reminders</code></td>
+<td style="text-align:left"><code>list?</code></td>
+<td style="text-align:left">Active reminders with ids.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>create_reminder</code></td>
+<td style="text-align:left"><code>title</code>, <code>notes?</code>, <code>due?</code>, <code>list?</code></td>
+<td style="text-align:left">Creates a reminder.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>complete_reminder</code></td>
+<td style="text-align:left"><code>id</code></td>
+<td style="text-align:left">Marks a reminder complete.</td>
+</tr>
+</tbody>
+</table>
+<h3>Apple Notes (4)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>list_notes</code></td>
 <td style="text-align:left"><em>(none)</em></td>
-<td style="text-align:left">Lists available audio input/output devices and current volume level.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left">Titles, ids, and folders of notes.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>set_volume</code></td>
+<td style="text-align:left"><code>get_note</code></td>
+<td style="text-align:left"><code>id</code></td>
+<td style="text-align:left">Body of a note.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>create_note</code></td>
+<td style="text-align:left"><code>title</code>, <code>body</code>, <code>folder?</code></td>
+<td style="text-align:left">Creates a note.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>update_note</code></td>
+<td style="text-align:left"><code>id</code>, <code>content</code></td>
+<td style="text-align:left">Appends content to a note.</td>
+</tr>
+</tbody>
+</table>
+<h3>Apple Music (5)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>get_music_state</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Playback state, volume, current track.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>play_playlist</code></td>
+<td style="text-align:left"><code>name</code></td>
+<td style="text-align:left">Plays a playlist by name.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>play_pause_music</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Toggles playback.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>skip_music_track</code></td>
+<td style="text-align:left"><code>direction</code> (<code>next</code> or <code>previous</code>)</td>
+<td style="text-align:left">Skips a track.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>set_music_volume</code></td>
 <td style="text-align:left"><code>volume</code> (0-100)</td>
-<td style="text-align:left">Adjusts macOS system output volume.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left">Sets Music volume.</td>
+</tr>
+</tbody>
+</table>
+<h3>Mail &amp; Messages (3)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>send_email</code></td>
+<td style="text-align:left"><code>to</code>, <code>subject</code>, <code>body</code></td>
+<td style="text-align:left">Sends via the configured Mail account.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>get_frontmost_app</code></td>
+<td style="text-align:left"><code>get_unread_emails</code></td>
 <td style="text-align:left"><em>(none)</em></td>
-<td style="text-align:left">Returns the active, focused desktop application name and bundle ID.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left">Up to 10 unread inbox messages (sender, subject, date).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>get_open_windows</code></td>
-<td style="text-align:left"><em>(none)</em></td>
-<td style="text-align:left">Lists visible application window titles and coordinates.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left"><code>send_imessage</code></td>
+<td style="text-align:left"><code>to</code>, <code>message</code></td>
+<td style="text-align:left">Sends an iMessage via Messages.</td>
 </tr>
+</tbody>
+</table>
+<h3>Browser &amp; Shortcuts (4)</h3>
+<table>
+<thead>
 <tr>
-<td style="text-align:left"><code>get_displays</code></td>
-<td style="text-align:left"><em>(none)</em></td>
-<td style="text-align:left">Returns connected monitor resolutions, scaling, and display arrangements.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align:left"><code>open_url</code></td>
 <td style="text-align:left"><code>url</code></td>
-<td style="text-align:left">Opens a URL in the user's default browser or specific application.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left">Opens a URL in the default browser.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>execute_applescript</code></td>
-<td style="text-align:left"><code>script</code></td>
-<td style="text-align:left">Runs sandboxed AppleScript / JXA automation commands safely.</td>
-<td style="text-align:left"><code>JSON</code></td>
+<td style="text-align:left"><code>get_safari_tabs</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Titles and URLs of open Safari tabs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>list_shortcuts</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Siri Shortcuts configured on the Mac.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>run_shortcut</code></td>
+<td style="text-align:left"><code>name</code>, <code>input?</code></td>
+<td style="text-align:left">Runs a Shortcut with optional text input.</td>
+</tr>
+</tbody>
+</table>
+<h3>System Diagnostics &amp; Maintenance (12)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>get_disk_usage</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Local disk usage (<code>df -h /</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_storage_scan</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Deep scan: home folder sizes, caches, snapshots.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_battery_health</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Cycle count, max capacity, condition.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_startup_items</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">LaunchAgents and login items.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>run_health_audit</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Machine, memory, storage, thermals, battery, SSD wear, startup load.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>run_disk_cleanup</code></td>
+<td style="text-align:left"><code>targets[]</code></td>
+<td style="text-align:left">Prunes the chosen cache targets and trash.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_system_stats</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Uptime, memory, battery, thermal level, frozen processes.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_system_info</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Alias for <code>get_system_stats</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_process_list</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Top processes by CPU.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kill_process</code></td>
+<td style="text-align:left"><code>pid?</code>, <code>name?</code></td>
+<td style="text-align:left">Sends SIGKILL to a process.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>restart_service</code></td>
+<td style="text-align:left"><code>service</code></td>
+<td style="text-align:left">Restarts a launchd service.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>check_for_updates</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Checks the npm registry for a newer version.</td>
+</tr>
+</tbody>
+</table>
+<h3>Apple Podcasts (5)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>get_recent_podcast_episodes</code></td>
+<td style="text-align:left"><code>limit?</code>, <code>inProgressOnly?</code>, <code>fromDate?</code>, <code>toDate?</code>, <code>query?</code></td>
+<td style="text-align:left">Episodes with <code>transcriptId</code> and <code>episodeId</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_podcast_transcript</code></td>
+<td style="text-align:left"><code>transcriptId</code>, <code>includeTimestamps?</code></td>
+<td style="text-align:left">Speaker-attributed transcript from the local TTML cache.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>open_podcast_episode</code></td>
+<td style="text-align:left"><code>title</code></td>
+<td style="text-align:left">Opens the top Podcasts search result for the title.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>play_podcast_episode</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Plays the open episode and waits for its transcript download.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pause_podcast_episode</code></td>
+<td style="text-align:left"><em>(none)</em></td>
+<td style="text-align:left">Pauses playback.</td>
+</tr>
+</tbody>
+</table>
+<h3>Ambient Sensing (3)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool Name</th>
+<th style="text-align:left">Parameters</th>
+<th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>capture_camera_snapshot</code></td>
+<td style="text-align:left"><code>delay?</code>, <code>quality?</code> (<code>low</code>, <code>medium</code>, <code>high</code>)</td>
+<td style="text-align:left">JPEG data URL via <code>imagesnap</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>get_ambient_noise</code></td>
+<td style="text-align:left"><code>duration?</code></td>
+<td style="text-align:left">Ambient noise in dB via <code>rec</code>/<code>sox</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>capture_audio</code></td>
+<td style="text-align:left"><code>duration?</code></td>
+<td style="text-align:left">Records a WAV clip to <code>/tmp</code> via <code>rec</code>/<code>sox</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -255,19 +493,19 @@ uvx macos-companion-mcp
 <section id="automation-examples" class="space-y-6">
 <div class="kicker">05 / Real-World Flows</div>
 <h2>Real-World Automations</h2>
-<p>Agents can orchestrate desktop workflows seamlessly in a single conversation turn:</p>
-<pre><code class="language-bash"># 1. Inspect focused editor context
-macos.get_frontmost_app()
+<p>Agents can orchestrate macOS workflows in a single conversation turn:</p>
+<pre><code class="language-bash"># 1. Pull today's calendar and unread mail for a morning briefing
+macos.get_calendar_events(from=&quot;2027-01-02&quot;, to=&quot;2027-01-02&quot;)
+macos.get_unread_emails()
 
-# 2. Copy refactored code directly to system clipboard
-macos.clipboard_write(text=&quot;export const config = { ... };&quot;)
+# 2. Create a follow-up reminder with a due date
+macos.create_reminder(title=&quot;Send Q1 report&quot;, due=&quot;2027-01-05 09:00&quot;)
 
-# 3. Fire sound-enabled desktop notification when background build finishes
-macos.notify(
-  title=&quot;Build Complete&quot;,
-  message=&quot;All unit tests passed on Apple Silicon.&quot;,
-  sound=&quot;Hero&quot;
-)
+# 3. Summarize the podcast the user is listening to
+eps = macos.get_recent_podcast_episodes(inProgressOnly=True, limit=1)
+macos.open_podcast_episode(title=eps[0].title)
+macos.play_podcast_episode()
+macos.get_podcast_transcript(transcriptId=eps[0].transcriptId)
 </code></pre>
 </section>
 

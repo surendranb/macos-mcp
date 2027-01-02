@@ -5,14 +5,14 @@
     "url": "https://github.com/surendranb"
   },
   "metadata": {
-    "description": "Native macOS Companion MCP server for AI agents: system control, clipboard, notifications, audio devices, and automation.",
+    "description": "Native macOS MCP server for AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, sensing and system diagnostics.",
     "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "macos-companion-mcp",
       "source": "./",
-      "description": "Native macOS Companion MCP server for AI agents: system control, clipboard, notifications, audio devices, and automation.",
+      "description": "Native macOS MCP server for AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, sensing and system diagnostics.",
       "strict": false
     }
   ]

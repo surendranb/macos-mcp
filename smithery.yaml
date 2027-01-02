@@ -4,7 +4,7 @@ startCommand:
   command: "npx"
   args:
     - "-y"
-    - "macos-mcp"
+    - "@surendranb/macos-companion-mcp"
 configSchema:
   type: object
   required: []

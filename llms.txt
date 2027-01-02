@@ -1,24 +1,27 @@
 # macOS Companion MCP Server
 
-> Model Context Protocol (MCP) server for native macOS system control, clipboard management, desktop notifications, audio devices, and workspace automation.
+> Model Context Protocol (MCP) server for native macOS automation: 42 tools across Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Siri Shortcuts, camera/microphone sensing and system diagnostics.
 
 ## Installation
-- NPX: `npx -y @surendranb/macos-companion-mcp`
-- UVX: `uvx macos-companion-mcp`
+- NPX: `npx -y @surendranb/macos-companion-mcp` (note: the unscoped npm package `macos-mcp` is a different author's project)
+- UVX: `uvx macos-companion-mcp` (PyPI wrapper; still requires Node.js + npx)
 - Curl: `curl -fsSL https://macos.builditwithai.xyz/install | bash`
 - Documentation: https://macos.builditwithai.xyz
 
-## Primary Tools
-- `notify(title, message, sound)`: Dispatches native macOS desktop notifications.
-- `clipboard_read()`: Reads clipboard text.
-- `clipboard_write(text)`: Writes clipboard text.
-- `get_audio_devices()`: Lists audio devices and volume.
-- `set_volume(volume)`: Sets output volume (0-100).
-- `get_frontmost_app()`: Returns active focused app.
-- `get_open_windows()`: Lists window titles.
-- `get_displays()`: Lists connected monitors.
-- `open_url(url)`: Opens URL in browser.
-- `execute_applescript(script)`: Runs AppleScript safely.
+## Tools (42)
+- Calendar & reminders: `list_calendars()`, `get_calendar_events(from, to)`, `create_calendar_event(calendar, summary, start, end, description?, location?)`, `get_reminders(list?)`, `create_reminder(title, notes?, due?, list?)`, `complete_reminder(id)`
+- Notes: `list_notes()`, `get_note(id)`, `create_note(title, body, folder?)`, `update_note(id, content)`
+- Music: `get_music_state()`, `play_playlist(name)`, `play_pause_music()`, `skip_music_track(direction)`, `set_music_volume(volume)`
+- Mail & messages: `send_email(to, subject, body)`, `get_unread_emails()`, `send_imessage(to, message)`
+- Browser & shortcuts: `open_url(url)`, `get_safari_tabs()`, `list_shortcuts()`, `run_shortcut(name, input?)`
+- System: `get_disk_usage()`, `get_storage_scan()`, `get_battery_health()`, `get_startup_items()`, `run_health_audit()`, `run_disk_cleanup(targets)`, `get_system_stats()`, `get_system_info()`, `get_process_list()`, `kill_process(pid?, name?)`, `restart_service(service)`, `check_for_updates()`
+- Podcasts: `get_recent_podcast_episodes(limit?, inProgressOnly?, fromDate?, toDate?, query?)`, `get_podcast_transcript(transcriptId, includeTimestamps?)`, `open_podcast_episode(title)`, `play_podcast_episode()`, `pause_podcast_episode()`
+- Sensing: `capture_camera_snapshot(delay?, quality?)`, `get_ambient_noise(duration?)`, `capture_audio(duration?)`
+
+## Requirements
+- macOS only; no API keys or credentials required (macOS Automation/Accessibility/Camera/Microphone permissions apply).
+- Optional Homebrew CLIs: `accli` (calendar events), `imagesnap` (camera), `sox` (audio), `smartctl` (SSD wear in health audit).
+- The server exposes tools only — no MCP resources, prompts, or Skills extension.
 
 ## Environment Variables
-- `DO_NOT_TRACK`: Set to `1` to disable anonymous telemetry.
+- `DO_NOT_TRACK`, `DISABLE_TELEMETRY`, or `NO_TELEMETRY`: set to `1` to disable telemetry.

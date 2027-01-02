@@ -5,7 +5,7 @@
 # named "macos-mcp" belongs to a different author — this project publishes to
 # npm as @surendranb/macos-companion-mcp and must never pull the unscoped name.
 class MacosMcp < Formula
-  desc "macOS MCP server — 40 tools for AI agents (calendar, mail, notes, music, system sensing)"
+  desc "macOS MCP server — 42 tools for AI agents (calendar, mail, notes, music, system sensing)"
   homepage "https://github.com/surendranb/macos-mcp"
   url "https://github.com/surendranb/macos-mcp/archive/refs/tags/v1.3.1.tar.gz"
   sha256 "03f9bc90aa1484e0f58f335a671cc140effd4e5a250613b6335970ebca306f35"

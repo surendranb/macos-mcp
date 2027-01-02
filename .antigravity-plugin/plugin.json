@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "macos-companion",
   "displayName": "macOS Companion",
-  "description": "Control your Mac from AI agents: calendar, mail, notes, music, podcasts, camera, clipboard, notifications, volume, windows, displays, and AppleScript.",
+  "description": "Control your Mac from AI agents: 42 tools for Apple Calendar, Reminders, Notes, Mail, Messages, Music, Podcasts, Safari, Shortcuts, camera/microphone sensing, and system diagnostics.",
   "version": "1.4.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -25,8 +25,8 @@
     "notes",
     "music",
     "podcasts",
-    "clipboard",
-    "notifications",
-    "applescript"
+    "reminders",
+    "siri-shortcuts",
+    "system"
   ]
 }
